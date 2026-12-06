@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-code"
+version = "0.1.0"
+description = "NEXUS CODE - Autonomous AI Software Engineering Platform"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mohammad Hossam Alazzam" }]
+keywords = ["ai", "software-engineering", "agents", "llm", "multi-provider"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "typer>=0.12",
+    "rich>=13.7",
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+    "keyring>=25.2",
+    "cryptography>=42.0",
+    "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "respx>=0.21",
+]
+ts = []  # TypeScript SDK is published separately under sdk/typescript
+
+[project.scripts]
+nexus = "nexus.apps.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/azzammohammadalazzam4-maker/NEXUS-CODE"
+Repository = "https://github.com/azzammohammadalazzam4-maker/NEXUS-CODE"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nexus*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
