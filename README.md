@@ -114,3 +114,5 @@ plays that role.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+Built and maintained by **محمد حسام العزام (Muhammad Husam Al-Azzam)** — PSHE Studio.
