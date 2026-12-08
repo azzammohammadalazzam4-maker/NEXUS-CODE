@@ -34,13 +34,13 @@ is not implemented.
 - **Safe execution** — permission profiles (trusted / restricted / sandboxed),
   path-scoping, dangerous-command approval, SSRF-protected custom endpoints,
   local-only enforcement.
-- **REST API + SDKs** — FastAPI server with auth and Server-Sent Events, plus a
-  Python SDK (TypeScript SDK scaffolded).
+- **REST API + CLI + SDKs** — FastAPI server with auth and Server-Sent Events,
+  a `nexus` CLI with 18 commands, and a TypeScript SDK (source only, not built).
 
 ## Requirements
 
 - Python 3.11+ (developed on 3.12)
-- Node.js 18+ (only for the desktop app and the TypeScript SDK)
+- Node.js 18+ only to rebuild the TypeScript SDK (it ships unbuilt)
 
 ## Install
 
@@ -59,7 +59,7 @@ pip install -e ".[dev]"
 nexus version
 
 # 2. Add a provider (the API key is prompted for and stored securely)
-nexus providers add openai --name openai --api-key "sk-..."
+nexus providers add openai --type openai --name openai --api-key "sk-..."
 nexus providers test openai
 
 # 3. Inspect discovered models
@@ -85,21 +85,31 @@ nexus/
   tools/          # filesystem, terminal, git, search, testing tools
   security/       # secrets, redaction, permissions, policy
   apps/cli/       # `nexus` command-line interface
-  apps/api/       # FastAPI server
+  apps/api/       # FastAPI server with auth and SSE events
   sdk/python/     # Python SDK
-sdk/typescript/   # TypeScript SDK
-apps/desktop/     # Tauri + React desktop application
-tests/            # unit / integration / security / end-to-end
-docs/             # architecture, guides, api
+sdk/typescript/   # TypeScript SDK (source only — not built in this repo)
+tests/            # 9 test files, 124 tests
 ```
+
+There is **no desktop application**. The project plan's desktop stage is
+`not implemented`, and `PROJECT_PLAN.md` says so.
+
+There is **no `docs/` directory**. Guides live at the repository root:
+`ARCHITECTURE.md`, `SECURITY_DESIGN.md`, `PROJECT_PLAN.md`, `API_PROVIDERS.md`,
+`API_SECURITY.md`, `API_TROUBLESHOOTING.md`, `NEXUS_PUBLIC_API.md`,
+`LOCAL_MODELS.md`, `MODEL_ROUTING.md`, `PROVIDER_DEVELOPMENT.md`,
+`API_IMPLEMENTATION_PLAN.md` and `API_IMPLEMENTATION_REPORT.md`.
+
+`IMPLEMENTATION_STATUS.md` does not exist yet; `API_IMPLEMENTATION_REPORT.md`
+plays that role.
 
 ## Documentation
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) — system design
-- [PROJECT_PLAN.md](PROJECT_PLAN.md) — staged plan and current stage
+- [PROJECT_PLAN.md](PROJECT_PLAN.md) — staged plan and current stage (desktop = not implemented)
 - [SECURITY_DESIGN.md](SECURITY_DESIGN.md) — threat model and controls
-- [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) — what works today
-- `docs/` — API/provider/CLI guides
+- [API_IMPLEMENTATION_REPORT.md](API_IMPLEMENTATION_REPORT.md) — point-by-point status of what works
+- [API_TROUBLESHOOTING.md](API_TROUBLESHOOTING.md) — troubleshooting
 
 ## License
 
